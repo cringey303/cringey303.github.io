@@ -25,6 +25,13 @@ while getopts "p:y" opt; do
     esac
 done
 
+# --- Sync with GitHub -----------------------------------------------------
+
+# Resumes get pushed from more than one machine; pull first so this commit
+# lands on top of the latest one instead of conflicting with it.
+git -C "$repo" pull --ff-only --quiet ||
+    fail "git pull failed - sort out the repo (git status) and run this again."
+
 # --- Locate the PDF -------------------------------------------------------
 
 if [ -n "$src" ]; then
